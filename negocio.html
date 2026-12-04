@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXO · Perfil del negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="perfil-top">
+  <a class="btn-ico" href="panel.html" aria-label="Volver al panel"><i data-lucide="arrow-left"></i></a>
+  <span class="perfil-marca"><i data-lucide="zap"></i>NEXO</span>
+  <button class="btn-ico" data-toast="Enlace del perfil copiado (demo)"><i data-lucide="share-2"></i></button>
+</header>
+
+<!-- El perfil completo se construye desde js/perfil.js -->
+<div class="perfil-wrap" id="perfil-wrap"></div>
+
+<!-- ═══ ASISTENTE DEL NEGOCIO (bot cotizador) ═══ -->
+<button class="chat-fab" id="bot-fab" aria-label="Hablar con el asistente"><i data-lucide="bot-message-square"></i></button>
+
+<div class="chat-panel" role="dialog" aria-label="Asistente del negocio">
+  <header class="bot-cab">
+    <span class="bot-estado"></span>
+    <div><strong id="bot-nombre">Asistente</strong><small>en línea · responde al instante</small></div>
+    <button class="btn-ico" id="bot-cerrar" style="margin-left:auto;border-color:rgba(227,236,251,.3);color:var(--claro)" aria-label="Cerrar"><i data-lucide="x"></i></button>
+  </header>
+  <div class="chat-msjs" id="bot-msjs"></div>
+  <div class="bot-suger">
+    <button class="chip" data-pregunta-bot="¿Qué precios tienen?">💰 Precios</button>
+    <button class="chip" data-pregunta-bot="¿Cuál es su ubicación y cómo llego?">📍 Ubicación</button>
+    <button class="chip" data-pregunta-bot="¿Tienen stock disponible?">📦 Stock</button>
+    <button class="chip" data-pregunta-bot="Quiero cotizar un producto">📝 Cotizar</button>
+  </div>
+  <form class="bot-input" id="bot-form">
+    <input type="text" id="bot-input" placeholder="Escribe tu consulta…" autocomplete="off">
+    <button class="btn btn-primario" type="submit" aria-label="Enviar"><i data-lucide="send"></i></button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status">
+  <span class="toast-ico"><i data-lucide="check"></i></span><span id="toast-msg"></span>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

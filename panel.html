@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXO · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ════════ SIDEBAR (el menú se genera por JS según el rol) ════════ -->
+  <aside class="sidebar">
+    <div class="marca">
+      <span class="marca-ico"><i data-lucide="zap"></i></span>
+      <div><h2>NEXO</h2><p>Ecosistema comercial</p></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-pie">
+      <span class="avatar" id="pie-avatar">–</span>
+      <div><strong id="pie-nombre">–</strong><span id="pie-rol">–</span></div>
+      <button class="btn-salir" id="btn-salir" aria-label="Cerrar sesión"><i data-lucide="log-out"></i></button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="contenido">
+    <header class="topbar">
+      <button id="btn-menu" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
+      <p class="migas"><span id="miga-modulo">Panel</span><span class="sep">/</span><span id="miga-pantalla">Inicio</span></p>
+      <span class="fecha" id="fecha"></span>
+      <button class="btn-top" id="btn-notif" aria-label="Notificaciones"><i data-lucide="bell"></i><span class="badge-top" id="notif-badge" style="display:none">0</span></button>
+      <button class="btn-top" id="btn-carrito" aria-label="Carrito"><i data-lucide="shopping-cart"></i><span class="badge-top" id="carrito-num">0</span></button>
+    </header>
+
+    <!-- Panel de notificaciones -->
+    <div class="notif-panel" id="notif-panel">
+      <header class="notif-cab"><h3>Notificaciones</h3><span class="mono">últimas 30</span></header>
+      <div id="notif-lista"></div>
+    </div>
+
+    <main>
+
+      <!-- ═══ CLIENTE · INICIO ═══ -->
+      <section id="pantalla-cli-inicio" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Panel general</p>
+          <h1 class="titulo">Buenas, <span id="nombre-usuario">Invitado</span></h1>
+          <p class="sub">Tus recompensas, pedidos y novedades del ecosistema en un vistazo.</p>
+        </header>
+        <div class="metricas">
+          <div class="metrica"><span class="m-cifra" data-saldo>Bs 47</span><span class="m-etiqueta">Saldo recompensas</span><span class="m-detalle">disponible para usar en compras</span></div>
+          <div class="metrica"><span class="m-cifra">2</span><span class="m-etiqueta">Pedidos en curso</span><span class="m-detalle">uno llega mañana</span></div>
+          <div class="metrica"><span class="m-cifra">12</span><span class="m-etiqueta">Recompensas este mes</span><span class="m-detalle">+3 vs. mes pasado</span></div>
+        </div>
+        <div class="inicio-grid">
+          <div class="panel">
+            <header class="panel-cab"><h2>Recompensas por semana</h2><span class="panel-meta">Bs ganados · eje máx. 12</span></header>
+            <div class="barras">
+              <div class="col"><div class="col-palo"><span class="valor">6</span><i class="barra-graf" style="--h:50%"></i></div><span class="dia">L</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">9</span><i class="barra-graf" style="--h:75%"></i></div><span class="dia">M</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">4</span><i class="barra-graf" style="--h:33%"></i></div><span class="dia">X</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">12</span><i class="barra-graf" style="--h:100%"></i></div><span class="dia">J</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">8</span><i class="barra-graf" style="--h:67%"></i></div><span class="dia">V</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">10</span><i class="barra-graf" style="--h:83%"></i></div><span class="dia">S</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">5</span><i class="barra-graf" style="--h:42%"></i></div><span class="dia">D</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <header class="panel-cab"><h2>Actividad reciente</h2><span class="panel-meta">hoy</span></header>
+            <ul class="actividad">
+              <li><span class="hora">09:12</span><span class="act-ico"><i data-lucide="gift"></i></span><p class="act-txt"><strong>+1 Bs de recompensa</strong> por tu compra en Café Andino</p></li>
+              <li><span class="hora">10:40</span><span class="act-ico"><i data-lucide="package"></i></span><p class="act-txt">Tu pedido <strong>PD-2051</strong> está en camino</p></li>
+              <li><span class="hora">13:05</span><span class="act-ico"><i data-lucide="heart"></i></span><p class="act-txt">A ElectroSur le gustó tu comentario</p></li>
+              <li><span class="hora">16:48</span><span class="act-ico"><i data-lucide="megaphone"></i></span><p class="act-txt"><strong>SportZone</strong> publicó una promoción nueva</p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ MARKETPLACE (cliente + negocio + empresario) ═══ -->
+      <section id="pantalla-marketplace" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Tienda</p>
+          <h1 class="titulo">Marketplace</h1>
+          <p class="sub">Productos de todos los negocios del ecosistema. Cada compra suma recompensas.</p>
+        </header>
+        <div class="acciones">
+          <div class="buscador">
+            <i data-lucide="search"></i>
+            <input type="text" id="mp-buscar" placeholder="Buscar por producto, negocio o categoría…">
+          </div>
+          <span class="contador" id="mp-contador"></span>
+        </div>
+        <div class="acciones" id="mp-chips"></div>
+        <div class="acciones" id="mp-filtros" style="margin-top:-6px"></div>
+        <div class="grid-productos" id="grid-productos"></div>
+      </section>
+
+      <!-- ═══ CLIENTE · MIS PEDIDOS ═══ -->
+      <section id="pantalla-cli-pedidos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Tienda</p>
+          <h1 class="titulo">Mis pedidos</h1>
+          <p class="sub">Estado de todas tus compras.</p>
+        </header>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Nº</th><th>Negocio</th><th>Detalle</th><th>Total</th><th>Estado</th><th>Progreso</th></tr></thead>
+            <tbody id="tbody-cli-pedidos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ CLIENTE · MIS COTIZACIONES (Fase 8b) ═══ -->
+      <section id="pantalla-cli-cotizaciones" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Tienda</p>
+          <h1 class="titulo">Mis cotizaciones</h1>
+          <p class="sub">Solicita precios por cantidad, negocia con el negocio y paga aquí mismo: solicitar → respuesta → negociar → aceptar → pedido.</p>
+        </header>
+        <div id="cli-cot-cuerpo"></div>
+      </section>
+
+      <!-- ═══ CLIENTE · RECOMPENSAS ═══ -->
+      <section id="pantalla-cli-recompensas" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Fidelización</p>
+          <h1 class="titulo">Recompensas</h1>
+          <p class="sub">Ganas 1 Bs por producto comprado, según las condiciones de cada negocio.</p>
+        </header>
+        <div class="panel" style="margin-bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+          <div><span class="m-cifra" style="color:var(--azul)" data-saldo>Bs 47</span><span class="m-etiqueta">Saldo disponible</span></div>
+          <button class="btn btn-primario" style="margin-left:auto" data-toast="Se aplicará en tu próxima compra (demo)"><i data-lucide="ticket-percent"></i>Usar en próxima compra</button>
+        </div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Fecha</th><th>Concepto</th><th>Movimiento</th><th>Saldo</th></tr></thead>
+            <tbody>
+              <tr><td class="td-num">18 may</td><td>Recompensa — Café Andino (2 productos)</td><td class="td-num pos">+2</td><td class="td-num">47</td></tr>
+              <tr><td class="td-num">15 may</td><td>Uso de saldo en compra</td><td class="td-num neg">−12</td><td class="td-num">45</td></tr>
+              <tr><td class="td-num">12 may</td><td>Recompensa — SportZone (1 producto)</td><td class="td-num pos">+1</td><td class="td-num">57</td></tr>
+              <tr><td class="td-num">08 may</td><td>Recompensa — ElectroSur (3 productos)</td><td class="td-num pos">+3</td><td class="td-num">56</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- ═══ CLIENTE · VENDER ONLINE (Fase 7) ═══ -->
+      <section id="pantalla-cli-vendedor" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Emprende</p>
+          <h1 class="titulo">Vender productos online</h1>
+          <p class="sub">Conviértete en Negocio Local sin tener productos físicos: activa tu tienda por USD 29/mes, revende productos del marketplace y gana el margen de cada venta.</p>
+        </header>
+        <div id="ven-cuerpo"></div>
+      </section>
+      <!-- ═══ CLIENTE · MI PERFIL ═══ -->
+      <section id="pantalla-cli-perfil" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Cuenta</p>
+          <h1 class="titulo">Mi perfil</h1>
+          <p class="sub">Tus datos y preferencias.</p>
+        </header>
+        <form id="form-perfil">
+          <div class="form-bloque">
+            <h2>Datos personales</h2>
+            <p>Información visible para los negocios donde compras.</p>
+            <div class="campo"><label>Nombre completo</label><input type="text" id="f-cli-nombre" value=""></div>
+            <div class="campo"><label>Teléfono</label><input type="text" placeholder="+591 …"></div>
+            <div class="campo"><label>Ciudad</label><input type="text" placeholder="Tu ciudad"></div>
+            <div class="campo"><label>Email</label><input type="text" placeholder="tu@correo.com"></div>
+          </div>
+          <div class="form-bloque">
+            <h2>Preferencias</h2>
+            <p>Notificaciones y privacidad.</p>
+            <div class="fila-ajuste"><div><strong>Notificaciones push</strong><p class="nota2">Pedidos, recompensas y promociones.</p></div><label class="switch"><input type="checkbox" checked><span class="pista"></span></label></div>
+            <div class="fila-ajuste"><div><strong>Mostrar mi ubicación</strong><p class="nota2">Para ver productos cercanos.</p></div><label class="switch"><input type="checkbox" checked><span class="pista"></span></label></div>
+          </div>
+          <button type="submit" class="btn btn-primario"><i data-lucide="check"></i>Guardar cambios</button>
+        </form>
+      </section>
+
+      <!-- ═══ NOTICIAS · FEED SOCIAL GLOBAL (todos los roles) ═══ -->
+      <section id="pantalla-noticias" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Comunidad</p>
+          <h1 class="titulo">Noticias</h1>
+          <p class="sub">Todas las publicaciones de los negocios del ecosistema y de los clientes. Dale ❤️, comenta y comparte — lo que compartes lo ve toda la comunidad.</p>
+        </header>
+
+        <div class="feed-crear">
+          <span class="av-gr av-1" id="fc-avatar">TÚ</span>
+          <button id="fc-abrir">¿Qué quieres compartir hoy?</button>
+        </div>
+
+        <div class="acciones" id="feed-filtros"></div>
+        <p class="feed-bloqueados" id="feed-bloqueados" hidden></p>
+        <div id="feed-lista"></div>
+      </section>
+
+      <!-- ═══ NEGOCIO · DASHBOARD ═══ -->
+      <section id="pantalla-neg-inicio" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Negocio Local</p>
+          <h1 class="titulo">Dashboard</h1>
+          <p class="sub">Resumen de tu negocio: ventas, pedidos, clientes e inventario.</p>
+        </header>
+        <div id="banner-upgrade"></div>
+        <div class="metricas cuatro">
+          <div class="metrica"><span class="m-cifra">489</span><span class="m-etiqueta">Ventas hoy (Bs)</span><span class="m-detalle">+12 % vs. ayer</span></div>
+          <div class="metrica"><span class="m-cifra">3</span><span class="m-etiqueta">Pedidos nuevos</span><span class="m-detalle">1 por cotización aceptada</span></div>
+          <div class="metrica"><span class="m-cifra">128</span><span class="m-etiqueta">Clientes</span><span class="m-detalle">6 nuevos esta semana</span></div>
+          <div class="metrica"><span class="m-cifra">2</span><span class="m-etiqueta">Stock bajo</span><span class="m-detalle">revisa tu inventario</span></div>
+        </div>
+        <div class="inicio-grid">
+          <div class="panel">
+            <header class="panel-cab"><h2>Ventas por día</h2><span class="panel-meta">Bs · eje máx. 610</span></header>
+            <div class="barras">
+              <div class="col"><div class="col-palo"><span class="valor">320</span><i class="barra-graf" style="--h:52%"></i></div><span class="dia">L</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">280</span><i class="barra-graf" style="--h:46%"></i></div><span class="dia">M</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">489</span><i class="barra-graf" style="--h:80%"></i></div><span class="dia">X</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">350</span><i class="barra-graf" style="--h:57%"></i></div><span class="dia">J</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">610</span><i class="barra-graf" style="--h:100%"></i></div><span class="dia">V</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">540</span><i class="barra-graf" style="--h:89%"></i></div><span class="dia">S</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">210</span><i class="barra-graf" style="--h:34%"></i></div><span class="dia">D</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <header class="panel-cab"><h2>Actividad reciente</h2><span class="panel-meta">hoy</span></header>
+            <ul class="actividad">
+              <li><span class="hora">08:12</span><span class="act-ico"><i data-lucide="badge-check"></i></span><p class="act-txt"><strong>Nueva venta:</strong> Audífonos Pro — Bs 149 (Marina Vega)</p></li>
+              <li><span class="hora">09:40</span><span class="act-ico"><i data-lucide="file-text"></i></span><p class="act-txt"><strong>Cotización recibida</strong> de Casa Duarte — teclados × 10</p></li>
+              <li><span class="hora">11:05</span><span class="act-ico"><i data-lucide="user-plus"></i></span><p class="act-txt"><strong>Cliente nuevo</strong> registrado desde WhatsApp</p></li>
+              <li><span class="hora">13:30</span><span class="act-ico"><i data-lucide="triangle-alert"></i></span><p class="act-txt"><strong>Stock bajo:</strong> Mouse inalâmbrico (4 uds)</p></li>
+              <li><span class="hora">16:48</span><span class="act-ico"><i data-lucide="message-circle"></i></span><p class="act-txt">El asistente IA atendió <strong>2 consultas</strong></p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- ═══ NEGOCIO · MI PERFIL COMERCIAL ═══ -->
+      <section id="pantalla-neg-perfil" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Negocio Local</p>
+          <h1 class="titulo">Mi perfil comercial</h1>
+          <p class="sub">Así te ven tus clientes: información, ubicación, contactos y publicaciones. Los cambios se reflejan al instante en tu perfil público.</p>
+        </header>
+        <form id="form-perfil-neg">
+          <div class="form-bloque" style="max-width:none">
+            <h2>Información del negocio</h2>
+            <p>Aparece en tu perfil público y en el marketplace.</p>
+            <div class="campo"><label>Nombre del negocio</label><input type="text" id="np-nombre"></div>
+            <div class="campo"><label>Categoría</label><input type="text" id="np-categoria"></div>
+            <div class="campo"><label>Descripción</label><input type="text" id="np-descripcion"></div>
+            <div class="campo"><label>Ciudad</label><input type="text" id="np-ciudad"></div>
+            <div class="campo"><label>Dirección</label><input type="text" id="np-direccion"></div>
+            <div class="campo"><label>Línea de transporte cercana</label><input type="text" id="np-transporte"></div>
+          </div>
+          <div class="form-bloque" style="max-width:none">
+            <h2>Contacto y redes</h2>
+            <p>Cómo te contactan los clientes.</p>
+            <div class="campo"><label>Teléfono</label><input type="text" id="np-telefono"></div>
+            <div class="campo"><label>WhatsApp</label><input type="text" id="np-whatsapp"></div>
+            <div class="campo"><label>Instagram</label><input type="text" id="np-instagram"></div>
+            <div class="campo"><label>Facebook</label><input type="text" id="np-facebook"></div>
+          </div>
+          <div class="form-bloque" style="max-width:none">
+            <h2>Horarios</h2>
+            <p>El perfil muestra «abierto / cerrado» según estos horarios y la hora real.</p>
+            <div class="campo"><label>Lunes a viernes</label><input type="text" id="np-horario-semana"></div>
+            <div class="campo"><label>Sábados</label><input type="text" id="np-horario-sabado"></div>
+          </div>
+          <div class="form-bloque" style="max-width:none">
+            <h2>Visibilidad y contenido</h2>
+            <p>Controla quién ve tu perfil y qué pueden publicar.</p>
+            <div class="fila-ajuste"><div><strong>Privacidad del perfil</strong><p class="nota2">Público: todos lo ven · Amigos: solo seguidores · Privado: nadie lo ve.</p></div>
+              <select id="sel-privacidad"><option value="publico">Público</option><option value="amigos">Amigos</option><option value="privado">Privado</option></select></div>
+            <div class="fila-ajuste"><div><strong>Permitir videos de mis clientes</strong><p class="nota2">Solo clientes con compra verificada podrán subir videos a tu perfil.</p></div><label class="switch"><input type="checkbox" id="sw-videos-clientes"><span class="pista"></span></label></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primario"><i data-lucide="check"></i>Guardar cambios</button>
+            <a class="btn btn-sec" href="negocio.html" target="_blank"><i data-lucide="eye"></i>Ver mi perfil público</a>
+          </div>
+        </form>
+      </section>
+      <!-- ═══ NEGOCIO · PRODUCTOS ═══ -->
+      <section id="pantalla-neg-productos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Inventario</p>
+          <h1 class="titulo">Productos</h1>
+          <p class="sub">Tu catálogo con stock y precios. El buscador filtra en vivo.</p>
+        </header>
+        <div class="acciones">
+          <div class="buscador">
+            <i data-lucide="search"></i>
+            <input type="text" id="buscar-producto" placeholder="Buscar por nombre, referencia o categoría…">
+          </div>
+          <button class="btn btn-primario" data-toast="Formulario de alta (demo)"><i data-lucide="plus"></i>Añadir producto</button>
+          <span class="contador" id="contador-productos">6 de 6 referencias</span>
+        </div>
+        <div class="tabla-scroll">
+          <table id="tabla-productos">
+            <thead><tr><th>Ref.</th><th>Producto</th><th>Categoría</th><th>Stock</th><th>Precio</th><th></th></tr></thead>
+            <tbody id="tbody-productos-neg"></tbody>
+            <tbody>
+              <tr id="sin-resultados" hidden><td colspan="6" class="vacio">Sin resultados para tu búsqueda.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ NEGOCIO · MOVIMIENTOS ═══ -->
+      <section id="pantalla-neg-movimientos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Inventario</p>
+          <h1 class="titulo">Movimientos</h1>
+          <p class="sub">Entradas y salidas de stock. Se actualizan automáticamente tras cada venta.</p>
+        </header>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Cantidad</th><th>Origen / destino</th></tr></thead>
+            <tbody>
+              <tr><td class="td-num">24 may</td><td><span class="badge curso">salida</span></td><td>Audífonos Bluetooth Pro</td><td class="td-num neg">−1</td><td>Pedido PD-2051</td></tr>
+              <tr><td class="td-num">23 may</td><td><span class="badge curso">salida</span></td><td>Cargador rápido USB-C</td><td class="td-num neg">−2</td><td>Pedido PD-2050</td></tr>
+              <tr><td class="td-num">22 may</td><td><span class="badge ok">entrada</span></td><td>Mouse inalámbrico</td><td class="td-num pos">+10</td><td>Proveedor ImportTech</td></tr>
+              <tr><td class="td-num">21 may</td><td><span class="badge curso">salida</span></td><td>TV 43"</td><td class="td-num neg">−2</td><td>Pedido PD-2048</td></tr>
+              <tr><td class="td-num">20 may</td><td><span class="badge ok">entrada</span></td><td>Cable HDMI 2 m</td><td class="td-num pos">+20</td><td>Proveedor ImportTech</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ NEGOCIO · MARKETPLACE DE REVENTA ═══ -->
+      <section id="pantalla-neg-marketplace" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Reventa digital</p>
+          <h1 class="titulo">Marketplace</h1>
+          <p class="sub">Productos publicados por empresarios del ecosistema. Agrégalos a tu tienda, fija tu precio y gana el margen — sin inventario físico.</p>
+        </header>
+        <div class="metricas" style="margin-bottom:20px">
+          <div class="metrica"><span class="m-cifra" id="mt-stat-cantidad">0</span><span class="m-etiqueta">En mi tienda</span><span class="m-detalle">venta online, sin stock físico</span></div>
+          <div class="metrica"><span class="m-cifra" id="mt-stat-margen">Bs 0</span><span class="m-etiqueta">Margen promedio</span><span class="m-detalle">por unidad vendida</span></div>
+          <div class="metrica"><span class="m-cifra">∞</span><span class="m-etiqueta">Stock disponible</span><span class="m-detalle">lo gestiona el proveedor</span></div>
+        </div>
+        <div class="acciones">
+          <div class="buscador">
+            <i data-lucide="search"></i>
+            <input type="text" id="mt-buscar" placeholder="Buscar producto o proveedor…">
+          </div>
+          <span class="contador" id="mt-contador"></span>
+        </div>
+        <div class="acciones" id="mt-chips"></div>
+        <div class="grid-productos" id="mt-grid"></div>
+      </section>
+
+      <!-- ═══ NEGOCIO · PEDIDOS ═══ -->
+      <section id="pantalla-neg-pedidos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Ventas</p>
+          <h1 class="titulo">Pedidos</h1>
+          <p class="sub">Encargos recibidos con su estado y progreso.</p>
+        </header>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Nº</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th><th>Progreso</th></tr></thead>
+            <tbody id="tbody-neg-pedidos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ NEGOCIO · CRM · CONTACTOS ═══ -->
+      <section id="pantalla-neg-clientes" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">CRM · Marketing</p>
+          <h1 class="titulo">Contactos</h1>
+          <p class="sub">Todos los clientes que compraron, cotizaron o te escribieron por WhatsApp se registran aquí automáticamente.</p>
+        </header>
+        <div class="metricas cuatro">
+          <div class="metrica"><span class="m-cifra" id="crm-stat-total">0</span><span class="m-etiqueta">Contactos</span><span class="m-detalle">compras, cotizaciones y WhatsApp</span></div>
+          <div class="metrica"><span class="m-cifra" id="crm-stat-nuevos">0</span><span class="m-etiqueta">Nuevos</span><span class="m-detalle">recién registrados</span></div>
+          <div class="metrica"><span class="m-cifra" id="crm-stat-inactivos">0</span><span class="m-etiqueta">Inactivos</span><span class="m-detalle">sin comprar hace 30 días</span></div>
+          <div class="metrica"><span class="m-cifra" id="crm-stat-ticket">—</span><span class="m-etiqueta">Ticket promedio</span><span class="m-detalle">total comprado / contacto</span></div>
+        </div>
+        <div class="acciones">
+          <div class="buscador"><i data-lucide="search"></i>
+            <input type="text" id="crm-buscar" placeholder="Buscar por nombre, email o etiqueta…"></div>
+          <button class="btn btn-primario" id="btn-campana-crm"><i data-lucide="megaphone"></i>Crear campaña</button>
+          <span class="contador" id="crm-contador"></span>
+        </div>
+        <div class="acciones" id="crm-chips"></div>
+        <div class="lista" id="crm-lista"></div>
+      </section>
+
+      <!-- ═══ NEGOCIO · CRM · CAMPAÑAS (remarketing) ═══ -->
+      <section id="pantalla-neg-campanas" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">CRM · Marketing</p>
+          <h1 class="titulo">Campañas · Remarketing</h1>
+          <p class="sub">Envía promociones a segmentos de tu CRM con un solo clic: texto, imagen, video y enlace.</p>
+        </header>
+        <div class="metricas">
+          <div class="metrica"><span class="m-cifra" id="camp-stat-total">0</span><span class="m-etiqueta">Campañas enviadas</span><span class="m-detalle">historial completo</span></div>
+          <div class="metrica"><span class="m-cifra" id="camp-stat-msgs">0</span><span class="m-etiqueta">Mensajes entregados</span><span class="m-detalle">a contactos con consentimiento</span></div>
+          <div class="metrica"><span class="m-cifra">1 clic</span><span class="m-etiqueta">Lo que cuesta</span><span class="m-detalle">elige audiencia → contenido → enviar</span></div>
+        </div>
+        <div class="acciones">
+          <button class="btn btn-primario" id="btn-crear-campana"><i data-lucide="plus"></i>Crear campaña</button>
+          <span class="contador">El envío respeta las políticas de WhatsApp Business y Meta</span>
+        </div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Código</th><th>Campaña</th><th>Tipo</th><th>Audiencia</th><th>Enviados</th><th>Fecha</th><th>Estado</th></tr></thead>
+            <tbody id="tbody-campanas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ NEGOCIO · CRM · ACADEMIA DE CAMPAÑAS ═══ -->
+      <section id="pantalla-neg-academia" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">CRM · Marketing</p>
+          <h1 class="titulo">Academia de Campañas</h1>
+          <p class="sub">Aprende a lanzar campañas publicitarias en Meta Ads paso a paso — con videos y PDFs descargables.</p>
+        </header>
+        <div class="panel" style="margin-bottom:18px;display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+          <div><span class="m-cifra" id="acad-num" style="color:var(--azul)">0 / 0</span><span class="m-etiqueta">Lecciones completadas</span></div>
+          <div style="flex:1;min-width:220px">
+            <div class="mini-barra" style="width:100%;height:8px"><i id="acad-barra" style="width:0%"></i></div>
+            <p class="nota mono" style="margin-top:6px">Progreso del curso: <span id="acad-pct">0%</span></p>
+          </div>
+        </div>
+        <div id="acad-modulos"></div>
+      </section>
+
+      <!-- ═══ NEGOCIO · COTIZACIONES (Fase 8b, dinámica) ═══ -->
+      <section id="pantalla-neg-cotizaciones" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Ventas</p>
+          <h1 class="titulo">Cotizaciones</h1>
+          <p class="sub">Solicitudes de precio de tus clientes. Responde con precio por cantidad, acepta contraofertas o rechaza. La cotización aceptada se convierte en pedido.</p>
+        </header>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Código</th><th>Cliente</th><th>Producto</th><th>Cant.</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="tbody-cotizaciones"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ EMPRESARIO · DASHBOARD ═══ -->
+      <section id="pantalla-emp-inicio" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Empresario</p>
+          <h1 class="titulo">Dashboard ejecutivo</h1>
+          <p class="sub">La vista completa de tu ecosistema: capital, ventas, comisiones y negocios.</p>
+        </header>
+        <div class="metricas cuatro">
+          <div class="metrica"><span class="m-cifra">128,5k</span><span class="m-etiqueta">Capital (Bs)</span><span class="m-detalle">+4 % este mes</span></div>
+          <div class="metrica"><span class="m-cifra">45,2k</span><span class="m-etiqueta">Ventas del mes (Bs)</span><span class="m-detalle">vs. 39,1k mes anterior</span></div>
+          <div class="metrica"><span class="m-cifra">1.450</span><span class="m-etiqueta">Comisiones (USD)</span><span class="m-detalle">87 pendientes de aprobar</span></div>
+          <div class="metrica"><span class="m-cifra">18</span><span class="m-etiqueta">Negocios activos</span><span class="m-detalle">3 nuevos por referidos</span></div>
+        </div>
+        <div class="inicio-grid">
+          <div class="panel">
+            <header class="panel-cab"><h2>Ventas del ecosistema</h2><span class="panel-meta">miles de Bs · 2025</span></header>
+            <div class="barras">
+              <div class="col"><div class="col-palo"><span class="valor">22k</span><i class="barra-graf" style="--h:49%"></i></div><span class="dia">Ene</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">26k</span><i class="barra-graf" style="--h:58%"></i></div><span class="dia">Feb</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">31k</span><i class="barra-graf" style="--h:69%"></i></div><span class="dia">Mar</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">35k</span><i class="barra-graf" style="--h:78%"></i></div><span class="dia">Abr</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">40k</span><i class="barra-graf" style="--h:89%"></i></div><span class="dia">May</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">44k</span><i class="barra-graf" style="--h:98%"></i></div><span class="dia">Jun</span></div>
+              <div class="col"><div class="col-palo"><span class="valor">45k</span><i class="barra-graf" style="--h:100%"></i></div><span class="dia">Jul</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <header class="panel-cab"><h2>Actividad reciente</h2><span class="panel-meta">hoy</span></header>
+            <ul class="actividad">
+              <li><span class="hora">08:00</span><span class="act-ico"><i data-lucide="message-circle"></i></span><p class="act-txt"><strong>Reporte diario</strong> enviado a tu WhatsApp</p></li>
+              <li><span class="hora">09:30</span><span class="act-ico"><i data-lucide="store"></i></span><p class="act-txt"><strong>SportZone</strong> activó el plan Local Avanzado</p></li>
+              <li><span class="hora">11:15</span><span class="act-ico"><i data-lucide="badge-dollar-sign"></i></span><p class="act-txt"><strong>Comisión aprobada:</strong> USD 29 — ElectroSur</p></li>
+              <li><span class="hora">14:02</span><span class="act-ico"><i data-lucide="trending-up"></i></span><p class="act-txt"><strong>ElectroSur</strong> superó Bs 18.400 en ventas</p></li>
+              <li><span class="hora">17:20</span><span class="act-ico"><i data-lucide="user-plus"></i></span><p class="act-txt">Nuevo referido <strong>Dulce Lina</strong> — pendiente de activación</p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ EMPRESARIO · NEGOCIOS ═══ -->
+      <section id="pantalla-emp-negocios" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Ecosistema</p>
+          <h1 class="titulo">Mis negocios</h1>
+          <p class="sub">Negocios afiliados a tu red con su plan y ventas acumuladas.</p>
+        </header>
+        <div class="lista" id="lista-negocios"></div>
+      </section>
+
+      <!-- ═══ EMPRESARIO · REFERIDOS Y COMISIONES (Fase 6) ═══ -->
+      <section id="pantalla-emp-referidos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Ecosistema</p>
+          <h1 class="titulo">Referidos y comisiones</h1>
+          <p class="sub">Ganas USD 29 por cada Negocio Local que se active con tu enlace. La comisión solo se genera cuando el referido PAGA su activación — nunca por solo registrarse (regla antifraude).</p>
+        </header>
+
+        <div class="metricas cuatro">
+          <div class="metrica"><span class="m-cifra" id="ref-stat-activos">0</span><span class="m-etiqueta">Referidos activos</span><span class="m-detalle">pagaron su activación</span></div>
+          <div class="metrica"><span class="m-cifra" id="ref-stat-total">0</span><span class="m-etiqueta">Total comisiones (USD)</span><span class="m-detalle">histórico completo</span></div>
+          <div class="metrica"><span class="m-cifra" id="ref-stat-porCobrar">0</span><span class="m-etiqueta">Por cobrar (USD)</span><span class="m-detalle">pendientes + aprobadas</span></div>
+          <div class="metrica"><span class="m-cifra" id="ref-stat-pagadas">0</span><span class="m-etiqueta">Pagadas (USD)</span><span class="m-detalle">ya en tu saldo</span></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px">
+          <header class="panel-cab"><h2>Tu enlace de referido</h2><span class="panel-meta">código personal único</span></header>
+          <div class="ref-link">
+            <input type="text" id="ref-url" readonly>
+            <button class="btn btn-primario" id="btn-copiar-ref"><i data-lucide="copy"></i>Copiar</button>
+            <a class="btn btn-what" id="btn-wa-ref" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Compartir</a>
+            <button class="btn btn-sec" id="btn-qr-ref"><i data-lucide="qr-code"></i>Ver QR</button>
+          </div>
+          <p class="nota" style="margin-top:10px;font-size:12.5px;color:var(--tinta-suave)">Cada negocio que se registre con tu enlace queda vinculado a ti para siempre. La comisión de USD 29 se acredita al aprobarse su pago de activación.</p>
+          <button class="btn btn-sec" id="btn-simular-ref" style="margin-top:12px"><i data-lucide="user-plus"></i>Simular registro con mi enlace (demo)</button>
+        </div>
+
+        <div class="inicio-grid">
+          <div class="panel">
+            <header class="panel-cab"><h2>Árbol de referidos</h2><span class="panel-meta">tu red</span></header>
+            <div id="arbol-ref"></div>
+          </div>
+          <div class="panel">
+            <header class="panel-cab"><h2>Cómo funciona</h2></header>
+            <ul class="actividad">
+              <li><span class="hora">1</span><span class="act-ico"><i data-lucide="share-2"></i></span><p class="act-txt"><strong>Comparte tu enlace</strong> por WhatsApp, QR o redes.</p></li>
+              <li><span class="hora">2</span><span class="act-ico"><i data-lucide="user-plus"></i></span><p class="act-txt"><strong>Se registran</strong> — aún sin comisión (antifraude).</p></li>
+              <li><span class="hora">3</span><span class="act-ico"><i data-lucide="credit-card"></i></span><p class="act-txt"><strong>Pagan su activación</strong> de USD 29 → comisión pendiente.</p></li>
+              <li><span class="hora">4</span><span class="act-ico"><i data-lucide="badge-check"></i></span><p class="act-txt"><strong>Aprobas y cobras</strong> USD 29 por cada uno.</p></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acciones" style="margin-top:20px">
+          <h2 style="font-size:16.5px">Historial de comisiones</h2>
+          <span class="contador">La comisión exige activación pagada</span>
+        </div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Referido</th><th>Fecha</th><th>Plan</th><th>Pago</th><th>Comisión</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="tbody-referidos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ EMPRESARIO · FINANZAS ═══ -->
+      <section id="pantalla-emp-finanzas" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Gestión financiera</p>
+          <h1 class="titulo">Finanzas</h1>
+          <p class="sub">Todo movimiento queda registrado en el libro contable interno.</p>
+        </header>
+        <div class="metricas" style="grid-template-columns:repeat(3,1fr)">
+          <div class="metrica"><span class="m-cifra">5.900</span><span class="m-etiqueta">Ingresos (Bs)</span></div>
+          <div class="metrica"><span class="m-cifra">848</span><span class="m-etiqueta">Egresos (Bs)</span></div>
+          <div class="metrica"><span class="m-cifra">5.052</span><span class="m-etiqueta">Neto (Bs)</span></div>
+        </div>
+        <div class="acciones">
+          <button class="chip activo">Hoy</button>
+          <button class="chip" data-toast="Filtro de período (demo)">Esta semana</button>
+          <button class="chip" data-toast="Filtro de período (demo)">Este mes</button>
+          <button class="chip" data-toast="Filtro de período (demo)">Personalizado</button>
+        </div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Monto</th></tr></thead>
+            <tbody id="tbody-finanzas"></tbody>
+          </table>
+        </div>
+      </section>
+      <!-- ═══ EMPRESARIO · INVENTARIO · PRODUCTOS MAYORISTAS ═══ -->
+      <section id="pantalla-emp-productos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Inventario</p>
+          <h1 class="titulo">Productos mayoristas</h1>
+          <p class="sub">Tu catálogo de reventa digital: publicas al marketplace y los Negocios Locales venden tus productos en sus tiendas ganando el margen.</p>
+        </header>
+        <div class="metricas cuatro">
+          <div class="metrica"><span class="m-cifra" id="emp-stat-publicados">0</span><span class="m-etiqueta">Publicados</span><span class="m-detalle">visibles en el marketplace</span></div>
+          <div class="metrica"><span class="m-cifra" id="emp-stat-mios">0</span><span class="m-etiqueta">De tu empresa</span><span class="m-detalle" id="emp-stat-mios-det">—</span></div>
+          <div class="metrica"><span class="m-cifra" id="emp-stat-revenden">0</span><span class="m-etiqueta">Negocios revendiendo</span><span class="m-detalle">tiendas que venden tus productos</span></div>
+          <div class="metrica"><span class="m-cifra" id="emp-stat-margen">—</span><span class="m-etiqueta">Margen promedio</span><span class="m-detalle">que gana el negocio por unidad</span></div>
+        </div>
+        <div class="acciones">
+          <div class="buscador"><i data-lucide="search"></i>
+            <input type="text" id="emp-buscar" placeholder="Buscar producto, categoría o proveedor…"></div>
+          <button class="btn btn-primario" id="btn-em-nuevo"><i data-lucide="plus"></i>Publicar producto</button>
+          <span class="contador" id="emp-contador"></span>
+        </div>
+        <div class="acciones" id="emp-chips"></div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Ref.</th><th>Producto</th><th>Categoría</th><th>Mayorista</th><th>Sugerido</th><th>Margen negocio</th><th>Negocios</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="tbody-emp-productos"></tbody>
+            <tbody><tr id="emp-sin-resultados" hidden><td colspan="9" class="vacio">Sin resultados para tu búsqueda.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ EMPRESARIO · INVENTARIO · MOVIMIENTOS ═══ -->
+      <section id="pantalla-emp-movimientos" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Inventario</p>
+          <h1 class="titulo">Movimientos</h1>
+          <p class="sub">Entradas de tus proveedores y salidas hacia los negocios que revenden. Cada venta en el marketplace descuenta este inventario automáticamente.</p>
+        </header>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Cantidad</th><th>Origen / destino</th></tr></thead>
+            <tbody>
+              <tr><td class="td-num">26 may</td><td><span class="badge curso">salida</span></td><td>Audífonos TWS Basic</td><td class="td-num neg">−12</td><td>ElectroSur (reventa)</td></tr>
+              <tr><td class="td-num">25 may</td><td><span class="badge ok">entrada</span></td><td>Powerbank 10.000 mAh</td><td class="td-num pos">+50</td><td>ImportTech</td></tr>
+              <tr><td class="td-num">24 may</td><td><span class="badge curso">salida</span></td><td>Teclado USB compacto</td><td class="td-num neg">−6</td><td>Café Andino (reventa)</td></tr>
+              <tr><td class="td-num">23 may</td><td><span class="badge ok">entrada</span></td><td>Hub USB-C 6 en 1</td><td class="td-num pos">+30</td><td>ImportTech</td></tr>
+              <tr><td class="td-num">22 may</td><td><span class="badge curso">salida</span></td><td>Lámpara LED de escritorio</td><td class="td-num neg">−4</td><td>Vivero Verde (reventa)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- ═══ WHATSAPP · AGENTE (negocio + empresario, Fase 8a) ═══ -->
+      <section id="pantalla-wa-agente" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Comunicación</p>
+          <h1 class="titulo">WhatsApp · Agente</h1>
+          <p class="sub">Tu número convertido en agente: la IA atiende consultas, cotiza, cierra ventas y te envía el reporte del día. Deriva a humano cuando hace falta (reglas 14 y 22).</p>
+        </header>
+        <div id="wa-cuerpo"></div>
+      </section>
+      <!-- ═══ IA (negocio + empresario) ═══ -->
+      <section id="pantalla-ia" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Inteligencia artificial</p>
+          <h1 class="titulo">Asistente IA</h1>
+          <p class="sub">Pregúntame por tus ventas, stock, clientes o comisiones. Solo respondo con datos reales del sistema.</p>
+        </header>
+        <div class="chat">
+          <div class="chat-msjs" id="chat-msjs"></div>
+          <div class="chat-suger">
+            <button class="chip" data-pregunta="¿Cuánto vendí hoy?">¿Cuánto vendí hoy?</button>
+            <button class="chip" data-pregunta="¿Qué productos tienen poco stock?">¿Stock bajo?</button>
+            <button class="chip" data-pregunta="Muéstrame mis clientes que no compran hace 30 días">Clientes inactivos</button>
+            <button class="chip" data-pregunta="Genera un resumen de ventas">Resumen de ventas</button>
+          </div>
+          <form class="chat-input" id="chat-form">
+            <button type="button" class="btn-ico" id="btn-adjuntar-ia" aria-label="Adjuntar archivo" style="flex-shrink:0"><i data-lucide="paperclip"></i></button>
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta…" autocomplete="off">
+            <button class="btn btn-primario" type="submit"><i data-lucide="send"></i>Enviar</button>
+          </form>
+          <input type="file" id="ia-archivo" hidden>
+        </div>
+      </section>
+
+      <!-- ═══ AJUSTES (negocio + empresario) ═══ -->
+      <section id="pantalla-ajustes" class="pantalla">
+        <header class="cab-pantalla">
+          <p class="kicker">Sistema</p>
+          <h1 class="titulo">Ajustes</h1>
+          <p class="sub">Configuración de tu cuenta y del panel.</p>
+        </header>
+        <form id="form-ajustes">
+          <div id="bloque-suscripcion"></div>
+          <div id="bloque-ia"></div>
+          <div class="form-bloque">
+            <h2>Datos comerciales</h2>
+            <p>Información visible en tu perfil público.</p>
+            <div class="campo"><label>Nombre del negocio</label><input type="text" value="ElectroSur"></div>
+            <div class="campo"><label>Responsable</label><input type="text" value="Nombre del responsable"></div>
+            <div class="campo"><label>WhatsApp</label><input type="text" placeholder="+591 …"></div>
+            <div class="campo"><label>Ciudad</label><input type="text" placeholder="Tu ciudad"></div>
+          </div>
+          <div class="form-bloque">
+            <h2>Preferencias</h2>
+            <p>Avisos, automatizaciones y apariencia.</p>
+            <div class="fila-ajuste"><div><strong>Avisos de stock bajo</strong><p class="nota2">Notificarme cuando un producto baje de 10 uds.</p></div><label class="switch"><input type="checkbox" checked><span class="pista"></span></label></div>
+            <div class="fila-ajuste"><div><strong>Reporte diario por WhatsApp</strong><p class="nota2">Resumen de ventas cada día a las 08:00.</p></div><label class="switch"><input type="checkbox" checked><span class="pista"></span></label></div>
+            <div class="fila-ajuste"><div><strong>Permitir videos de mis clientes</strong><p class="nota2">Solo clientes con compra verificada podrán publicar.</p></div><label class="switch"><input type="checkbox"><span class="pista"></span></label></div>
+            <div class="fila-ajuste"><div><strong>Modo compacto</strong><p class="nota2">Reduce el espaciado de tablas y listas.</p></div><label class="switch"><input type="checkbox" id="sw-compacto"><span class="pista"></span></label></div>
+            <div class="fila-ajuste"><div><strong>Ver panel como</strong><p class="nota2">Para probar los distintos perfiles (demo).</p></div>
+              <select id="sel-rol"><option value="cliente">Usuario</option><option value="negocio">Negocio Local</option><option value="empresario">Empresario</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primario"><i data-lucide="check"></i>Guardar cambios</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+</div>
+<!-- ════════ CARRITO (drawer lateral) ════════ -->
+<div class="carrito-fondo" onclick="Carrito.cerrar()"></div>
+<aside class="carrito" aria-label="Carrito de compras">
+  <header class="carrito-cab">
+    <h2><i data-lucide="shopping-cart"></i>Tu carrito</h2>
+    <button class="btn-ico" onclick="Carrito.cerrar()" aria-label="Cerrar"><i data-lucide="x"></i></button>
+  </header>
+  <div class="carrito-cuerpo" id="carrito-cuerpo"></div>
+  <footer class="carrito-pie" id="carrito-pie" hidden>
+    <button class="btn btn-usar-saldo" id="btn-usar-saldo" onclick="Carrito.toggleSaldo()"></button>
+    <div class="car-linea"><span>Subtotal</span><b class="mono" id="car-subtotal">—</b></div>
+    <div class="car-linea ok"><span>Recompensa por esta compra</span><b class="mono" id="car-recompensa">—</b></div>
+    <div class="car-linea"><span>Descuento recompensas</span><b class="mono" id="car-descuento">—</b></div>
+    <div class="car-linea total"><span>Total a pagar</span><b class="mono" id="car-total">—</b></div>
+    <button class="btn btn-primario btn-bloque" onclick="Carrito.abrirCheckout()"><i data-lucide="credit-card"></i>Continuar al pago</button>
+  </footer>
+</aside>
+
+<!-- ════════ CHECKOUT (modal) ════════ -->
+<div class="modal-fondo">
+  <div class="modal-caja">
+    <div id="checkout-pasos">
+      <header class="modal-cab">
+        <h2>Finalizar compra</h2>
+        <button class="btn-ico" onclick="Carrito.cerrarTodo()" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      </header>
+      <div class="modal-cuerpo">
+        <h3 class="modal-sep">Resumen</h3>
+        <div id="co-resumen"></div>
+        <div class="co-totales">
+          <div class="car-linea"><span>Subtotal</span><b class="mono" id="co-sub">—</b></div>
+          <div class="car-linea"><span>Descuento recompensas</span><b class="mono" id="co-desc">—</b></div>
+          <div class="car-linea total"><span>Total</span><b class="mono" id="co-total">—</b></div>
+          <div class="car-linea ok"><span>Ganas de recompensa</span><b class="mono" id="co-gana">—</b></div>
+        </div>
+        <h3 class="modal-sep">Método de pago</h3>
+        <div class="pagos">
+          <button class="pago-op activo" onclick="Carrito.elegirMetodo('tarjeta', this)"><i data-lucide="credit-card"></i><span>Tarjeta</span></button>
+          <button class="pago-op" onclick="Carrito.elegirMetodo('transferencia', this)"><i data-lucide="landmark"></i><span>Transferencia</span></button>
+          <button class="pago-op" onclick="Carrito.elegirMetodo('binance', this)"><i data-lucide="bitcoin"></i><span>Binance</span></button>
+        </div>
+        <p class="pago-nota"><i data-lucide="shield-check"></i>Pago procesado por la pasarela certificada de la plataforma (demo). Nunca almacenamos datos de tu tarjeta.</p>
+      </div>
+      <footer class="modal-pie">
+        <button class="btn btn-primario btn-bloque" id="btn-pagar" onclick="Carrito.pagar()"><i data-lucide="shield-check"></i>Pagar ahora</button>
+      </footer>
+    </div>
+
+    <div id="checkout-exito" hidden class="exito">
+      <span class="exito-ico"><i data-lucide="check"></i></span>
+      <h2>¡Compra realizada!</h2>
+      <p class="mono">Pedido <b id="exito-cod">—</b></p>
+      <div class="exito-datos">
+        <div><span class="m-cifra" style="font-size:26px;color:var(--ok)" id="exito-gane">—</span><span class="m-etiqueta">Recompensa ganada</span></div>
+        <div><span class="m-cifra" style="font-size:26px;color:var(--azul)" id="exito-saldo">—</span><span class="m-etiqueta">Nuevo saldo</span></div>
+      </div>
+      <p class="exito-txt">Tu recompensa ya quedó registrada en tu Backoffice. Puedes ver el pedido en «Mis pedidos».</p>
+      <button class="btn btn-primario btn-bloque" onclick="Carrito.cerrarTodo()">Seguir comprando</button>
+    </div>
+  </div>
+</div>
+<!-- ════════ MODAL «AGREGAR A MI TIENDA» ════════ -->
+<div class="modal-fondo" id="mt-modal">
+  <div class="modal-caja">
+    <form id="mt-form">
+      <input type="hidden" id="mt-id">
+      <header class="modal-cab">
+        <h2 id="mt-titulo">Agregar a mi tienda</h2>
+        <button type="button" class="btn-ico" onclick="MiTienda.cerrarModal()" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      </header>
+      <div class="modal-cuerpo">
+        <h3 class="tp-nombre" id="mt-nombre">—</h3>
+        <p class="tp-negocio" style="margin:4px 0 12px"><i data-lucide="briefcase"></i><span id="mt-proveedor">—</span></p>
+        <p class="tp-precio"><small>Precio mayorista (lo pagas al proveedor)</small> <b class="mono" id="mt-mayorista">—</b></p>
+        <div class="campo" style="margin-top:14px"><label for="mt-precio">Tu precio de venta (Bs)</label>
+          <input type="number" id="mt-precio" min="1" step="1" oninput="MiTienda.calcular()" required></div>
+        <div class="campo"><label for="mt-recompensa">Recompensa para el cliente (Bs por producto)</label>
+          <input type="number" id="mt-recompensa" min="0" step="1" oninput="MiTienda.calcular()"></div>
+        <div class="mt-calc" id="mt-margen-caja">
+          <div class="mt-calc-fila"><span>Tu ganancia por unidad</span><b class="mono" id="mt-margen">—</b></div>
+          <div class="mt-calc-fila"><span>Margen sobre tu precio</span><b class="mono" id="mt-pct">—</b></div>
+        </div>
+        <h3 class="modal-sep">Distribución por cada venta</h3>
+        <div class="mt-calc">
+          <div class="mt-calc-fila"><span>Proveedor (empresario)</span><b class="mono" id="mt-dist-proveedor">—</b></div>
+          <div class="mt-calc-fila"><span>Tu negocio (margen)</span><b class="mono" id="mt-dist-margen">—</b></div>
+          <div class="mt-calc-fila"><span>Cliente (recompensa)</span><b class="mono" id="mt-dist-rec">—</b></div>
+        </div>
+        <p class="pago-nota"><i data-lucide="info"></i><span id="mt-nuevo">El producto se publicará en tu catálogo como venta online. El stock lo gestiona el proveedor.</span><span id="mt-editando" hidden>Estás editando el precio de un producto ya publicado en tu tienda.</span></p>
+      </div>
+      <footer class="modal-pie">
+        <button type="submit" class="btn btn-primario btn-bloque" id="mt-btn-guardar"><i data-lucide="store"></i>Publicar en mi tienda</button>
+      </footer>
+    </form>
+  </div>
+</div>
+<!-- ════════ MODAL CREAR PUBLICACIÓN ════════ -->
+<div class="modal-fondo" id="nw-modal">
+  <div class="modal-caja">
+    <form id="nw-form">
+      <header class="modal-cab">
+        <h2>Crear publicación</h2>
+        <button type="button" class="btn-ico" onclick="Noticias.cerrarModal()" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      </header>
+      <div class="modal-cuerpo">
+        <div class="campo"><label>Tipo de publicación</label>
+          <div class="nw-tipos">
+            <button type="button" class="chip activo" data-nwtipo="texto">📝 Texto con foto</button>
+            <button type="button" class="chip" data-nwtipo="promo">📣 Promoción</button>
+            <button type="button" class="chip" data-nwtipo="video">🎬 Video</button>
+          </div>
+        </div>
+        <div class="campo"><label for="nw-texto">Contenido</label>
+          <textarea id="nw-texto" placeholder="¿Qué quieres compartir con la comunidad?" required></textarea></div>
+        <p class="pago-nota"><i data-lucide="globe"></i>Tu publicación la verán todos los usuarios de NEXO. Cualquiera podrá comentarla y darle ❤️.</p>
+      </div>
+      <footer class="modal-pie">
+        <button type="submit" class="btn btn-primario btn-bloque"><i data-lucide="send"></i>Publicar ahora</button>
+      </footer>
+    </form>
+  </div>
+</div>
+<!-- ════════ MODAL FICHA DE CLIENTE ════════ -->
+<div class="modal-fondo" id="ficha-modal">
+  <div class="modal-caja" style="max-width:560px">
+    <header class="modal-cab">
+      <h2>Ficha del cliente</h2>
+      <button class="btn-ico" onclick="CRM.cerrarFicha()" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </header>
+    <div class="modal-cuerpo" id="ficha-cuerpo"></div>
+  </div>
+</div>
+
+<!-- ════════ MODAL WIZARD DE CAMPAÑA ════════ -->
+<div class="modal-fondo" id="wizard-modal">
+  <div class="modal-caja" style="max-width:560px" id="wizard-cuerpo"></div>
+</div>
+<!-- ════════ MODAL DETALLE DE PRODUCTO ════════ -->
+<div class="modal-fondo" id="detalle-modal">
+  <div class="modal-caja" id="detalle-caja" style="max-width:480px;position:relative"></div>
+</div>
+<!-- ════════ MODAL COTIZACIONES ════════ -->
+<div class="modal-fondo" id="cot-modal">
+  <div class="modal-caja" style="max-width:480px" id="cot-modal-caja"></div>
+</div>
+<!-- ════════ MODAL QR DE REFERIDO ════════ -->
+<div class="modal-fondo" id="qr-modal">
+  <div class="modal-caja" style="max-width:330px;text-align:center">
+    <header class="modal-cab" style="justify-content:center"><h2>Tu QR de referido</h2></header>
+    <div class="modal-cuerpo">
+      <img id="qr-img" alt="QR de referido" style="border-radius:12px;border:1px solid var(--linea)">
+      <p class="nota mono" id="qr-link" style="margin-top:12px;font-size:12px;word-break:break-all"></p>
+      <button class="btn btn-primario btn-bloque" style="margin-top:14px" onclick="document.body.classList.remove('qr-visible')"><i data-lucide="check"></i>Listo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MODAL PLAN AVANZADO (Negocio Local) ════════ -->
+<div class="modal-fondo" id="plan-modal">
+  <div class="modal-caja" style="max-width:440px">
+    <header class="modal-cab"><h2>Activar Plan Avanzado</h2>
+      <button class="btn-ico" onclick="document.body.classList.remove('plan-visible')"><i data-lucide="x"></i></button></header>
+    <div class="modal-cuerpo">
+      <div class="mt-calc">
+        <div class="mt-calc-fila"><span>Sistema de referidos (USD 29 por activación)</span><b>✓</b></div>
+        <div class="mt-calc-fila"><span>CRM + campañas ilimitadas</span><b>✓</b></div>
+        <div class="mt-calc-fila"><span>Agente IA con WhatsApp</span><b>✓</b></div>
+        <div class="mt-calc-fila"><span>Herramientas empresariales</span><b>✓</b></div>
+        <div class="mt-calc-fila"><span>Precio mensual</span><b class="mono">USD 499</b></div>
+      </div>
+      <p class="pago-nota"><i data-lucide="shield-check"></i>Suscripción mensual recurrente. Puedes cancelar cuando quieras desde Ajustes (demo).</p>
+      <button class="btn btn-primario btn-bloque" id="btn-pagar-plan"><i data-lucide="credit-card"></i>Pagar USD 499 y activar</button>
+    </div>
+  </div>
+</div>
+<!-- ════════ MODAL PUBLICAR PRODUCTO MAYORISTA ════════ -->
+<div class="modal-fondo" id="emp-modal">
+  <div class="modal-caja" style="max-width:520px">
+    <form id="emp-form">
+      <input type="hidden" id="emp-id">
+      <header class="modal-cab">
+        <h2 id="empm-titulo">Publicar producto mayorista</h2>
+        <button type="button" class="btn-ico" onclick="InvEmpresario.cerrarModal()" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      </header>
+      <div class="modal-cuerpo">
+        <div class="campo"><label>Nombre del producto</label>
+          <input type="text" id="emp-nombre" placeholder="Ej: Parlante Bluetooth Boom" required></div>
+        <div class="campo"><label>Categoría</label>
+          <input list="emp-cats" id="emp-categoria" placeholder="Tecnología, Hogar, Moda…" required>
+          <datalist id="emp-cats">
+            <option value="Tecnología"></option><option value="Accesorios"></option>
+            <option value="Hogar"></option><option value="Moda"></option>
+            <option value="Alimentos"></option><option value="Deportes"></option>
+          </datalist></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="campo"><label>Precio mayorista (Bs)</label>
+            <input type="number" id="emp-mayorista" min="1" step="1" oninput="InvEmpresario.calcular()" required></div>
+          <div class="campo"><label>Precio sugerido (Bs)</label>
+            <input type="number" id="emp-sugerido" min="1" step="1" oninput="InvEmpresario.calcular()" required></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="campo"><label>Stock disponible</label>
+            <input type="number" id="emp-stock" min="0" step="1" value="20"></div>
+          <div class="campo"><label>Ícono</label>
+            <select id="emp-icono">
+              <option value="package">📦 Paquete</option>
+              <option value="headphones">🎧 Audífonos</option>
+              <option value="watch">⌚ Smartwatch</option>
+              <option value="smartphone">📱 Celular</option>
+              <option value="laptop">💻 Laptop</option>
+              <option value="speaker">🔊 Parlante</option>
+              <option value="camera">📷 Cámara</option>
+              <option value="lamp">💡 Lámpara</option>
+              <option value="backpack">🎒 Mochila</option>
+            </select></div>
+        </div>
+        <div class="mt-calc" id="emp-margen-caja">
+          <div class="mt-calc-fila"><span>Ganancia del negocio local (por unidad)</span><b class="mono" id="emp-margen">—</b></div>
+          <div class="mt-calc-fila"><span>Margen sobre precio sugerido</span><b class="mono" id="emp-margen-pct">—</b></div>
+        </div>
+        <div class="fila-ajuste">
+          <div><strong>Publicar en el marketplace de reventa</strong><p class="nota2">Los Negocios Locales podrán agregarlo a su tienda con un clic.</p></div>
+          <label class="switch"><input type="checkbox" id="emp-publicar" checked><span class="pista"></span></label>
+        </div>
+      </div>
+      <footer class="modal-pie">
+        <button type="submit" class="btn btn-primario btn-bloque" id="emp-btn-guardar" disabled><i data-lucide="globe"></i>Guardar producto</button>
+      </footer>
+    </form>
+  </div>
+</div>
+<!-- ════════ MODAL ACTIVACIÓN TIENDA (KYC + pago) ════════ -->
+<div class="modal-fondo" id="ven-modal">
+  <div class="modal-caja" style="max-width:540px" id="ven-wizard"></div>
+</div>
+<!-- ════════ MODAL REPORTE DIARIO ════════ -->
+<div class="modal-fondo" id="reporte-modal">
+  <div class="modal-caja" style="max-width:400px">
+    <header class="modal-cab"><h2>Reporte diario</h2>
+      <button class="btn-ico" onclick="document.body.classList.remove('reporte-visible')" aria-label="Cerrar"><i data-lucide="x"></i></button></header>
+    <div class="modal-cuerpo" id="reporte-cuerpo"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">
+  <span class="toast-ico"><i data-lucide="check"></i></span><span id="toast-msg"></span>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/notificaciones.js"></script>
+<script src="js/invEmpresario.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/tienda.js"></script>
+<script src="js/noticias.js"></script>
+<script src="js/crm.js"></script>
+<script src="js/referidos.js"></script>
+<script src="js/vendedor.js"></script>
+<script src="js/agente.js"></script>
+<script src="js/cotizaciones.js"></script>
+<script src="js/detalle.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

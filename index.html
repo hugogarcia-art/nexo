@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXO · Acceso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+
+<div class="login-wrap">
+  <!-- Columna izquierda: branding -->
+  <section class="login-marca">
+    <div class="login-logo">
+      <span class="marca-ico"><i data-lucide="zap"></i></span>
+      <div><h2 style="font-size:18px;font-weight:700;letter-spacing:.1em">NEXO</h2>
+      <p style="font:600 10px 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:rgba(234,242,255,.6)">Ecosistema comercial</p></div>
+    </div>
+    <h1>Compra, vende y haz crecer tu negocio en un solo lugar.</h1>
+    <ul class="login-puntos">
+      <li><i data-lucide="shopping-bag"></i> Marketplace con recompensas por cada compra</li>
+      <li><i data-lucide="store"></i> Tu negocio local con CRM, inventario e IA</li>
+      <li><i data-lucide="trending-up"></i> Panel empresarial con comisiones y referidos</li>
+    </ul>
+    <p class="login-copy">La misma experiencia en web y móvil. Un ecosistema, tres niveles.</p>
+  </section>
+
+  <!-- Columna derecha: formulario -->
+  <section class="login-form">
+    <div class="login-caja">
+      <!-- VISTA LOGIN -->
+      <div id="vista-login">
+        <h2>Acceder</h2>
+        <p class="sub">Elige tu perfil para entrar al panel.</p>
+
+        <div class="roles" id="roles">
+          <button type="button" class="rol activo" data-rol="cliente"><i data-lucide="user-round"></i><span>Usuario</span><em>Gratis</em></button>
+          <button type="button" class="rol" data-rol="negocio"><i data-lucide="store"></i><span>Negocio</span><em>USD 29/mes</em></button>
+          <button type="button" class="rol" data-rol="empresario"><i data-lucide="briefcase"></i><span>Empresario</span><em>USD 499/mes</em></button>
+        </div>
+
+        <form id="form-login">
+          <div class="campo"><label for="login-user">Usuario, teléfono o email</label>
+            <input type="text" id="login-user" placeholder="tu@correo.com" required></div>
+          <div class="campo"><label for="login-pass">Contraseña</label>
+            <input type="password" id="login-pass" placeholder="••••••••" required></div>
+          <button class="btn btn-primario btn-bloque" type="submit" style="margin-top:8px"><i data-lucide="log-in"></i>Entrar</button>
+        </form>
+
+        <p class="login-nota">Demo: entra con cualquier dato. El perfil elegido define el menú que verás.</p>
+        <p class="login-links">¿No tienes cuenta? <a href="#" id="ir-registro">Crear cuenta gratis</a> · <a href="#" id="reset-demo">Recuperar contraseña</a></p>
+      </div>
+
+      <!-- VISTA REGISTRO -->
+      <div id="vista-registro" hidden>
+        <h2>Crear cuenta</h2>
+        <p class="sub">Gratis para usuarios: compra en el marketplace y acumula recompensas desde el primer día.</p>
+        <form id="form-registro">
+          <div class="campo"><label>Nombre completo</label><input type="text" id="reg-nombre" placeholder="Ej: Ana Torres" required></div>
+          <div class="campo"><label>Teléfono</label><input type="text" id="reg-tel" placeholder="+591 7…" required></div>
+          <div class="campo"><label>Email</label><input type="text" id="reg-email" placeholder="tu@correo.com" required></div>
+          <div class="campo"><label>Contraseña</label><input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" required></div>
+          <div class="campo"><label>Repetir contraseña</label><input type="password" id="reg-pass2" placeholder="••••••••" required></div>
+          <label class="fila-consentimiento" style="margin:6px 0 4px">
+            <input type="checkbox" id="reg-terminos" required>
+            <span>Acepto los <b>términos y condiciones</b> y la política de privacidad de NEXO.</span>
+          </label>
+          <button class="btn btn-primario btn-bloque" type="submit" style="margin-top:10px"><i data-lucide="user-plus"></i>Crear mi cuenta gratis</button>
+        </form>
+        <p class="login-links"><a href="#" id="ir-login">← Volver a iniciar sesión</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status">
+  <span class="toast-ico"><i data-lucide="check"></i></span><span id="toast-msg"></span>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
